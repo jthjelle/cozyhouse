@@ -3,12 +3,18 @@
 <title>Cosy House</title>
 <meta name="claude:search" content="A 3D life-simulation game for children learning English. The player looks after a small person in an open dollhouse with kitchen, bedroom, bathroom, living room and garden, listens to single English words and taps the matching furniture or action. In a separate food shop the player follows an English shopping list, counts items and pays at the till. Coins buy furniture that can be placed, turned and painted around. Bright, softly lit cartoon 3D with Norwegian menus. Also: English vocabulary game, dollhouse, house decorating game.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#6cc5ea">
 <style>
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#16344a;--hot:#e2492f;--sun:#ffd257;--paper:#fffdf8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:#8fd6ee;color:var(--ink);font:500 16px/1.35 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden}
+body{margin:0;background:#8fd6ee;color:var(--ink);font:500 16px/1.35 Fredoka,"Trebuchet MS",sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;border:0;border-radius:14px;cursor:pointer;background:var(--paper);font-weight:600;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -45,7 +51,7 @@ h1{font-size:18px;line-height:1.1;font-weight:700}
 #needs i{display:block;height:11px;border-radius:9px;background:#dfe9ec;overflow:hidden;margin-top:3px}
 #needs i b{display:block;height:100%;border-radius:9px;transition:width .6s}
 #bShop{background:#1c8a78;color:#fff;position:relative}#bShop.empty::after{content:"";position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--hot);border:3px solid #fff}
-.in,.shop .out,.shop #bBuild,.shop #bLook,.shop #bBook,.shop #bTeam{display:none}.shop .in{display:inline}.shop #bShop::after{display:none}
+.in,.shop .out,.shop #bBuild,.shop #bLook,.shop #bBook,.shop #bTeam,.shop #bInst{display:none}.shop .in{display:inline}.shop #bShop::after{display:none}
 #sbox{max-width:100%}.note{background:#fff6c9;border-radius:6px 6px 18px 18px;border-top:12px solid var(--hot);padding:8px 12px 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .note b{flex:1 1 100%;text-align:center;font-size:18px}.note button,.say button{background:#fff;padding:5px 16px;font-size:20px;line-height:1.15}.note small{display:block;font-size:14px;font-weight:500}
 .note .ok{background:#bfe8b0;text-decoration:line-through}.note .ok small{display:inline-block;margin-left:6px}
@@ -74,14 +80,14 @@ h1{font-size:18px;line-height:1.1;font-weight:700}
 <div id="world"><div id="night"></div></div>
 <div id="load">Huset bygges …</div>
 <div class="hud" id="top"><div id="who"><h1>Cosy House</h1><span id="clock"></span></div><div id="coin" aria-label="Mynter"><i></i><span id="cN">0</span></div>
-<button id="bShop"><span class="out">Shop</span><span class="in">Home</span></button><button id="bBuild">Innred</button><button id="bLook">Figur</button><button id="bBook">Ordbok</button><button id="bTeam">Sammen</button></div>
+<button id="bShop"><span class="out">Shop</span><span class="in">Home</span></button><button id="bBuild">Innred</button><button id="bLook">Figur</button><button id="bBook">Ordbok</button><button id="bTeam">Sammen</button><button id="bInst" hidden>Installer som app</button></div>
 <div id="zoom"><button id="zi" aria-label="Zoom inn">+</button><button id="zo" aria-label="Zoom ut">−</button></div>
 <div id="bubble" hidden><span id="word" aria-live="polite"></span><button id="show" hidden>Vis ordet</button><button id="say" aria-label="Hør ordet"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 11h7l9-8v26l-9-8H3z" fill="#16344a"/><path d="M23 10q5 6 0 12M26 5q9 11 0 22" stroke="#16344a" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button></div>
 <div id="menu" hidden></div>
 <div id="edit" hidden><button id="turn">Snu</button><button id="sell">Selg</button><button id="okk">Ferdig</button></div>
 <div class="hud" id="low"><p id="hint"></p><div id="needs"></div><div id="sbox" hidden></div></div>
 <div id="panel" hidden></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three/three.min.js"></script>
 <script>{
 const $=i=>document.getElementById(i),T3=self.THREE,PI=Math.PI,rnd=n=>Math.random()*n,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* ---------- words and rules ---------- */
@@ -532,4 +538,12 @@ function start(d){let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem('cosyho
 if(o?.v==1)S={...S,...o};else try{const p=JSON.parse(localStorage.getItem('slimehouse1'));if(p){S.coins+=p.goo||0;for(const w in p.lv||{}){const k=w=='book'?'books':w;if(D[k])S.lv['n:'+k]=p.lv[w]}}}catch(e){}
 try{if(!T3)throw 0;boot()}catch(e){console.error(e);$('load').hidden=false;$('load').textContent='3D-huset kunne ikke startes her. Prøv å laste siden på nytt, eller åpne den i en annen nettleser.'}}
 const hot=self.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
+/* ---------- app: install, offline play, save when the app is put away ---------- */
+let inst=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;$('bInst').hidden=false});
+addEventListener('appinstalled',()=>{inst=null;$('bInst').hidden=true});
+$('bInst').onclick=async()=>{const e=inst;if(!e)return;inst=null;$('bInst').hidden=true;await e.prompt()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(self.cosy)save();synth?.cancel()}});
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
 }</script></body></html>
