@@ -35,11 +35,13 @@ h1{font-size:18px;line-height:1.1;font-weight:700}
 #coin i{width:18px;height:18px;border-radius:50%;background:#f2a31b;border:3px solid #fff3c4}
 #top button{padding:0 14px}
 #bBuild{background:var(--hot);color:#fff}
-#top button{white-space:nowrap}@media(max-width:620px){#who{flex:1 1 40%}#bShop{flex:0 0 auto!important;padding:0 14px!important}#top button{flex:1 1 20%;padding:0 6px;min-width:max-content}}
+#top button{white-space:nowrap}@media(max-width:620px){#who{flex:1 1 40%}#bShop{flex:0 0 auto!important;padding:0 14px!important}#top button{flex:1 1 15%;padding:0 5px;min-width:max-content;font-size:14.5px}}
 #bubble{position:fixed;left:0;top:0;background:#fff;border-radius:20px;padding:4px 5px 4px 16px;display:flex;align-items:center;gap:8px;font-size:27px;font-weight:700;line-height:1.1;min-height:54px;filter:drop-shadow(0 4px 0 #16344a2e);will-change:transform;white-space:nowrap}
 #bubble::after{content:"";position:absolute;bottom:-11px;left:50%;margin-left:-11px;border:11px solid transparent;border-top-color:#fff;border-bottom:0}
-#say{background:var(--sun);width:44px;padding:8px}#say svg{display:block}
-#show{background:#e4f3f8;padding:0 12px;font-size:16px}
+#say{flex:none;background:var(--sun);width:44px;padding:8px}#say svg{display:block}
+#bubble.long{white-space:normal;font-size:20px;line-height:1.2;width:max-content;max-width:min(340px,calc(100vw - 16px));padding:8px 8px 8px 16px}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}.lv button{text-align:start;padding:12px 16px;background:#e4f3f8;border:4px solid transparent;font-weight:500}.lv b{display:block;font-size:22px}.lv i{display:block;margin-top:6px;font-weight:600}.lv [aria-pressed=true]{border-color:var(--hot);background:#fff0c4}
+#show{flex:none;background:#e4f3f8;padding:0 12px;font-size:16px}
 #menu{position:fixed;left:0;top:0;display:grid;gap:6px;justify-items:center;will-change:transform}
 #menu b{background:var(--ink);color:#fff;border-radius:12px;padding:4px 14px;font-size:20px}
 #menu div{display:flex;gap:6px}
@@ -51,7 +53,7 @@ h1{font-size:18px;line-height:1.1;font-weight:700}
 #needs i{display:block;height:11px;border-radius:9px;background:#dfe9ec;overflow:hidden;margin-top:3px}
 #needs i b{display:block;height:100%;border-radius:9px;transition:width .6s}
 #bShop{background:#1c8a78;color:#fff;position:relative}#bShop.empty::after{content:"";position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--hot);border:3px solid #fff}
-.in,.shop .out,.shop #bBuild,.shop #bLook,.shop #bBook,.shop #bTeam,.shop #bInst{display:none}.shop .in{display:inline}.shop #bShop::after{display:none}
+.in,.shop .out,.shop #bBuild,.shop #bLook,.shop #bBook,.shop #bTeam,.shop #bLvl,.shop #bInst{display:none}.shop .in{display:inline}.shop #bShop::after{display:none}
 #sbox{max-width:100%}.note{background:#fff6c9;border-radius:6px 6px 18px 18px;border-top:12px solid var(--hot);padding:8px 12px 12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 .note b{flex:1 1 100%;text-align:center;font-size:18px}.note button,.say button{background:#fff;padding:5px 16px;font-size:20px;line-height:1.15}.note small{display:block;font-size:14px;font-weight:500}
 .note .ok{background:#bfe8b0;text-decoration:line-through}.note .ok small{display:inline-block;margin-left:6px}
@@ -80,7 +82,7 @@ h1{font-size:18px;line-height:1.1;font-weight:700}
 <div id="world"><div id="night"></div></div>
 <div id="load">Huset bygges …</div>
 <div class="hud" id="top"><div id="who"><h1>Cosy House</h1><span id="clock"></span></div><div id="coin" aria-label="Mynter"><i></i><span id="cN">0</span></div>
-<button id="bShop"><span class="out">Shop</span><span class="in">Home</span></button><button id="bBuild">Innred</button><button id="bLook">Figur</button><button id="bBook">Ordbok</button><button id="bTeam">Sammen</button><button id="bInst" hidden>Installer som app</button></div>
+<button id="bShop"><span class="out">Shop</span><span class="in">Home</span></button><button id="bBuild">Innred</button><button id="bLook">Figur</button><button id="bBook">Ordbok</button><button id="bTeam">Sammen</button><button id="bLvl">Nivå</button><button id="bInst" hidden>Installer som app</button></div>
 <div id="zoom"><button id="zi" aria-label="Zoom inn">+</button><button id="zo" aria-label="Zoom ut">−</button></div>
 <div id="bubble" hidden><span id="word" aria-live="polite"></span><button id="show" hidden>Vis ordet</button><button id="say" aria-label="Hør ordet"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 11h7l9-8v26l-9-8H3z" fill="#16344a"/><path d="M23 10q5 6 0 12M26 5q9 11 0 22" stroke="#16344a" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button></div>
 <div id="menu" hidden></div>
@@ -98,11 +100,16 @@ fridge:{no:'kjøleskap',w:1,d:1,h:1.95,p:45,v:['eat','drink']},cooker:{no:'komfy
 table:{no:'bord',w:2,d:1,h:1,p:30,v:['eat']},chair:{no:'stol',w:1,d:1,h:1.15,p:15,v:['sit'],seat:[.53,.05]},
 bed:{no:'seng',w:2,d:3,h:1.1,p:60,v:['sleep','jump']},wardrobe:{no:'klesskap',w:2,d:1,h:2,p:45,v:['dress']},lamp:{no:'lampe',w:1,d:1,h:1.75,p:20,v:['light']},
 bath:{no:'badekar',w:2,d:1,h:.9,p:55,v:['wash']},toilet:{no:'toalett',w:1,d:1,h:1.05,p:35,v:['flush']},mirror:{no:'speil',w:1,d:1,h:1.75,p:25,v:['smile']},
-sofa:{no:'sofa',w:2,d:1,h:1,p:50,v:['rest','sit'],seat:[.5,.08]},tv:{no:'TV',w:2,d:1,h:1.5,p:60,v:['watch','dance']},books:{no:'bøker',w:1,d:1,h:1.9,p:35,v:['read']},
+sofa:{no:'sofa',w:2,d:1,h:1,p:50,v:['rest','sit'],seat:[.5,.08]},tv:{no:'fjernsyn',w:2,d:1,h:1.5,p:60,v:['watch','dance']},books:{no:'bøker',w:1,d:1,h:1.9,p:35,v:['read']},
 plant:{no:'plante',w:1,d:1,h:1.3,p:15,v:['water']},tree:{no:'tre',w:2,d:2,h:3,p:30,v:['hug']},flower:{no:'blomst',w:1,d:1,h:.8,p:10,v:['smell','water']},
 rug:{no:'teppe',w:2,d:2,h:.06,p:20,v:['dance'],flat:1},ball:{no:'ball',w:1,d:1,h:.6,p:15,v:['kick']},teddy:{no:'bamse',w:1,d:1,h:.85,p:20,v:['hug']},
 picture:{no:'bilde',w:1,d:1,h:1.7,p:35,v:['paint']},guitar:{no:'gitar',w:1,d:1,h:1.2,p:40,v:['play','sing']},computer:{no:'datamaskin',w:2,d:1,h:1.35,p:65,v:['play']},
 piano:{no:'piano',w:2,d:1,h:1.4,p:75,v:['play','sing']},swing:{no:'huske',w:2,d:1,h:2.3,p:60,v:['play'],seat:[.62,0]},cat:{no:'katt',w:1,d:1,h:.7,p:80,v:['hug','feed'],mob:1},pool:{no:'basseng',w:3,d:2,h:.4,p:100,v:['swim']}};
+// Medium: whole sentences that hold the word. Hard: riddles that don't.
+const SAY={eat:["I'm hungry. I want to eat.",'My tummy is empty!'],drink:["I'm thirsty. I want to drink.","I'm so thirsty!"],cook:['I want to cook dinner.',"Let's make some hot food."],wash:['I want to wash now.',"I'm dirty! I need soap and water."],flush:['Remember to flush the toilet!','What do you do after you use the toilet?'],smile:['Look in the mirror and smile!','Show me your happy face!'],sleep:['I want to sleep in my bed.',"I'm very tired. Good night!"],rest:['I want to rest on the sofa.','I need a quiet break, but not in bed.'],sit:['I want to sit down.','Take a seat, please!'],jump:['I want to jump on the bed!','Go up and down like a kangaroo!'],dress:['I want to dress in new clothes.','I need some different clothes.'],light:["It's dark. I need some light.","It's too dark in here!"],watch:['I want to watch a film.','My favourite film starts now!'],dance:['I love this song. I want to dance!','Move your body to the music!'],read:['I want to read a story.','What happens on the next page?'],water:['I must water the flowers.','The flowers are dry. Help them grow!'],hug:['I want to hug my friend.','Put your arms around someone you love.'],play:['I want to play today.',"Let's have some fun!"],sing:['I want to sing a song.','Use your voice to make music.'],swim:['I want to swim in the water.','Move through the water like a fish!'],kick:['I want to kick the ball.','Use your foot and score a goal!'],feed:['I must feed the cat.','The cat is hungry!'],paint:['I want to paint something nice.','Take a brush and lots of colours.'],smell:['I want to smell the flowers.','Use your nose. Mmm, how lovely!']};
+const RID={fridge:'It keeps your milk cold.',cooker:'You make hot food on it.',sink:'You wash the dishes here.',table:'You put plates and cups on it when you eat.',chair:'It has four legs, and one person can sit on it.',bed:'You sleep in it every night.',wardrobe:'Your clothes live inside it.',lamp:"It helps you see when it's dark.",bath:'You fill it with warm water and get clean.',toilet:"It's in the bathroom, but you don't wash in it.",mirror:'You can see your own face in it.',sofa:'Two people can sit here and relax.',tv:'You watch films and cartoons on it.',books:'They are full of stories.',plant:"It's green and lives in a pot indoors.",tree:"It's very tall, and it has branches and leaves.",flower:"It's small and colourful, and bees love it.",rug:"It's soft, and it lies on the floor.",ball:"It's a round toy, and you can kick it.",teddy:"It's a soft toy bear.",picture:'An artist made it with paint.',guitar:'It has strings, and you can hold it when you play.',computer:'It has a screen, a keyboard and a mouse.',piano:'It has black and white keys.',swing:'You sit on it and go forwards and backwards.',cat:'It says meow and likes fish.',pool:'You can swim in it.'};
+const NSAY=['Where is the #?','I need the #.','Can you find the #?'],TWO=['eat','drink','cook','wash','sleep','rest','sit','jump','dance','read','sing','swim','paint'];
+const LV=[['Easy','Ett ord om gangen, med norsk hjelp og pil ved nye ord.','«bed»'],['Medium','Hele setninger og ingen oversettelser. Lengre handlelister.','«I want to read a story.»'],['Hard','Gåter og beskjeder i to trinn. Du må lytte til handlelista.','«It keeps your milk cold.»']];
 const NEED={food:['Food','#f0672f'],clean:['Clean','#1ea7c9'],sleep:['Sleep','#7a5fd0'],fun:['Fun','#e8a300']};
 const PAL={white:'#fffaf0',yellow:'#ffe08a',orange:'#ffb36b',red:'#e8604f',pink:'#ffb7cf',purple:'#c3aaf0',blue:'#8fc9ee',green:'#a5d99a',brown:'#b98255',grey:'#b9c2c8'};
 const CLOTH={red:'#e2402f',orange:'#ff8a2b',yellow:'#ffce2e',green:'#3fae5a',blue:'#2f7fe0',purple:'#8457d6',pink:'#ff6fa8',white:'#fbfbfb',black:'#2b2f3a'};
@@ -113,7 +120,7 @@ const NX=16,NZ=14;
 const roomOf=(x,z)=>x<0||z<0||x>=NX||z>=NZ?null:x>=12||z>=10?'garden':x<6?z<5?'kitchen':'bathroom':z<5?'bedroom':'living';
 const DOOR=new Set(['5,3|6,3','4,4|4,5','5,7|6,7','9,4|9,5','8,9|8,10','11,7|12,7']);
 let uid=1;const mk=(k,x,z,r=0)=>({id:uid++,k,x,z,r});
-let S={v:1,coins:30,name:'Lily',lv:{},miss:{},need:{food:35,clean:60,sleep:70,fun:50},hour:9,team:null,pantry:{},trips:0,look:{hair:'brown',style:'ponytail',skin:0,top:'pink',legs:'blue',shoes:'white'},
+let S={v:1,coins:30,name:'Lily',lv:{},miss:{},need:{food:35,clean:60,sleep:70,fun:50},hour:9,team:null,pantry:{},trips:0,diff:0,streak:0,look:{hair:'brown',style:'ponytail',skin:0,top:'pink',legs:'blue',shoes:'white'},
 paint:{kitchen:{w:'yellow',f:'white'},bedroom:{w:'pink',f:'brown'},bathroom:{w:'blue',f:'white'},living:{w:'green',f:'orange'}},
 items:[mk('fridge',0,0),mk('cooker',1,0),mk('sink',2,0),mk('table',2,2),mk('chair',2,3,2),mk('lamp',6,0),mk('bed',7,0),mk('wardrobe',10,0),mk('toilet',0,5,1),mk('bath',0,7,1),mk('mirror',2,5),mk('sofa',7,5),mk('books',10,5),mk('tv',6,8,1),mk('plant',11,5),mk('tree',13,1),mk('flower',10,11)]};
 const today=()=>{const d=new Date;return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -121,7 +128,7 @@ const save=()=>{try{localStorage.setItem('cosyhouse1',JSON.stringify(S))}catch(e
 /* ---------- sound ---------- */
 const synth=self.speechSynthesis;let ac;
 const voice=()=>{const v=synth?.getVoices()||[];return v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))};synth?.getVoices();
-function speak(t){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t),v=voice();if(v)u.voice=v;u.lang=v?v.lang:'en-GB';u.rate=.8;u.pitch=1.1;synth.speak(u)}catch(e){}}
+function speak(t){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(t),v=voice();if(v)u.voice=v;u.lang=v?v.lang:'en-GB';u.rate=[.8,.88,.95][S.diff]||.8;u.pitch=1.1;synth.speak(u)}catch(e){}}
 function tone(a,b,d,at=0,type='triangle',g=.1){if(!ac&&!navigator.userActivation?.hasBeenActive)return;try{ac??=new (self.AudioContext||self.webkitAudioContext);ac.resume();const o=ac.createOscillator(),q=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);q.gain.setValueAtTime(g,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const ding=()=>[659,784,1047].forEach((f,i)=>tone(f,f,.22,i*.09)),pop=()=>tone(300,520,.09),thud=()=>tone(170,80,.12,0,'sine',.2),tune=()=>[523,587,659,784,659,784,880,1047].forEach((f,i)=>tone(f,f,.28,i*.3,'triangle',.07));
 
@@ -282,26 +289,30 @@ const setHint=t=>{$('hint').textContent=t};
 function owned(){return[...new Set([...objs.values()].map(o=>o.s.k))]}
 function wish(){wait=0;tries=0;hintO=null;const ks=owned();if(!ks.length||mode!='live'){ask=null;$('bubble').hidden=true;if(mode=='live')setHint('Huset er tomt. Trykk Innred og kjøp noe.');return}
 const nd=Object.keys(NEED).sort((a,b)=>S.need[a]-S.need[b]);let pool=[];
-for(const n of (Math.random()<.65?nd.slice(0,2):nd)){for(const k of ks)if(D[k].v.some(v=>V[v][1]==n))pool.push('n:'+k);for(const v in V)if(V[v][1]==n&&ks.some(k=>D[k].v.includes(v)&&L('n:'+k)>1))pool.push('v:'+v)}
+for(const n of (Math.random()<.65?nd.slice(0,2):nd)){for(const k of ks)if(D[k].v.some(v=>V[v][1]==n))pool.push('n:'+k);for(const v in V)if(V[v][1]==n&&ks.some(k=>D[k].v.includes(v)&&(S.diff||L('n:'+k)>1)))pool.push('v:'+v)}
 pool=[...new Set(pool)];if(pool.length>1)pool=pool.filter(k=>k!=last);if(!pool.length)pool=ks.map(k=>'n:'+k);
 // Keep only a few brand new words in play at once
 const fresh=pool.filter(k=>!L(k)),seen=pool.filter(k=>L(k));if(seen.length>3&&Math.random()<.6)pool=seen;else if(fresh.length)pool=fresh;
 const bag=pool.flatMap(k=>Array(Math.max(1,4-L(k))+2*(S.miss[k]||0)).fill(k));last=bag[Math.random()*bag.length|0];
-ask={key:last,verb:last[0]=='v',w:last.slice(2)};const l=L(last);bubble(ask.w,l>=3&&!!voice());speak(ask.w);
+ask={key:last,verb:last[0]=='v',w:last.slice(2)};const l=L(last),df=S.diff;ask.say=ask.w;
+if(df){ask.say=ask.verb?SAY[ask.w][df-1]:df>1?RID[ask.w]:ask.w=='books'?'Where are the books?':NSAY[Math.random()*3|0].replace('#',ask.w=='tv'?'TV':ask.w);
+if(df>1&&Math.random()<.3){const c=TWO.filter(v=>ks.some(k=>D[k].v.includes(v))).map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);if(c.length>1){last='v:'+c[0];ask={key:last,verb:true,w:c[0],next:c[1],say:`First ${c[0]}, then ${c[1]}.`}}}
+bubble(ask.say,df==1&&l>=3&&!!voice());speak(ask.say);setHint(ask.next?'To ting i riktig rekkefølge!':df>1?(ask.verb?`Hva vil ${S.name} gjøre? Velg riktig ord.`:'Løs gåten. Hva er det?'):ask.verb?`${S.name} vil gjøre noe. Finn tingen og velg riktig ord.`:`Hva ser ${S.name} etter?`);return}
+bubble(ask.w,l>=3&&!!voice());speak(ask.w);
 const no=ask.verb?V[ask.w][0]:D[ask.w].no;
 setHint(!l?`Nytt ord! ${ask.w} = ${no}`:ask.verb?`${S.name} vil gjøre noe. Finn tingen og velg riktig ord.`:`Hva vil ${S.name} ha? Trykk på det i huset.`);
 if(!l)point()}
 function point(){hintO=[...objs.values()].filter(o=>ask.verb?D[o.s.k].v.includes(ask.w):o.s.k==ask.w).sort((a,b)=>Math.hypot(a.s.x-st.x,a.s.z-st.z)-Math.hypot(b.s.x-st.x,b.s.z-st.z))[0]||null}
-function bubble(t,hide){$('bubble').hidden=false;$('word').textContent=hide?'?':t;$('show').hidden=!hide}
-function win(){const f=!tries,g=ask.verb?(f?8:3):(f?5:2);if(f){S.lv[ask.key]=Math.min(5,L(ask.key)+1);S.miss[ask.key]=Math.max(0,(S.miss[ask.key]||0)-1)}S.coins+=g;ding();puff('coin',{x:st.x,y:st.y+1.9,z:st.z},4,.7);setHint(L(ask.key)==3&&f?`Nå kan du ${ask.w}! +${g} mynter.`:`Riktig! +${g} mynter.`);ask=null;hintO=null;hud();save()}
-function miss(t){tries++;S.miss[ask.key]=Math.min(2,(S.miss[ask.key]||0)+1);thud();setHint(t);if($('show').hidden==false)bubble(ask.w);if(tries>1)point()}
+function bubble(t,hide){$('bubble').hidden=false;$('word').textContent=hide?'?':t;const h=ask&&S.diff&&tries<2&&mode=='live';$('show').hidden=!hide&&!h;$('show').textContent=hide?'Vis teksten':'Hjelp';$('show').dataset.h=hide?'':'1';$('bubble').classList.toggle('long',!hide&&t.length>14)}
+function win(){const f=!tries,g=(ask.verb?(f?8:3):(f?5:2))+(f?S.diff*4:S.diff)+(ask.two?4:0);S.streak=f?(S.streak||0)+1:0;if(f){S.lv[ask.key]=Math.min(5,L(ask.key)+1);S.miss[ask.key]=Math.max(0,(S.miss[ask.key]||0)-1)}S.coins+=g;ding();puff('coin',{x:st.x,y:st.y+1.9,z:st.z},4,.7);setHint(L(ask.key)==3&&f?`Nå kan du ${ask.w}! +${g} mynter.`:`Riktig! +${g} mynter.`);if(S.streak>=8&&S.diff<2){S.streak=0;setHint('Åtte riktige på rad! Trykk Nivå hvis du vil ha det vanskeligere.')}ask=null;hintO=null;hud();save()}
+function miss(t){tries++;S.miss[ask.key]=Math.min(2,(S.miss[ask.key]||0)+1);thud();S.streak=0;setHint(!S.diff?t:tries>1?`Hint: ${ask.w} = ${ask.verb?V[ask.w][0]:D[ask.w].no}`:'Ikke helt. Hør en gang til!');if(S.diff||!$('show').hidden)bubble(ask.say);if(tries>1+(S.diff>0))point()}
 function tap(o){pop();const k=o.s.k;let right=false;
 if(ask&&!ask.verb){if(k==ask.w){right=true;win();$('bubble').hidden=true}else miss(`Det er ${k}. ${S.name} vil ha ${ask.w}.`)}
-speak(right?k+'! Yes!':ask&&!ask.verb?`${k}. ... ${ask.w}!`:k);openMenu(o,right)}
-function openMenu(o,right){menu={o,right};$('menu').innerHTML=`<b>${o.s.k}</b><div>${o.d.v.map(v=>`<button data-v="${v}">${v}${L('v:'+v)<2&&!(ask?.verb&&tries<1&&L(ask.key))?`<small>${V[v][0]}</small>`:''}</button>`).join('')}</div>`;$('menu').hidden=false}
+speak(right?k+'! Yes!':ask&&!ask.verb?(S.diff?`${k}? No. ${ask.say}`:`${k}. ... ${ask.w}!`):k);openMenu(o,right)}
+function openMenu(o,right){menu={o,right};$('menu').innerHTML=`<b>${o.s.k}</b><div>${o.d.v.map(v=>`<button data-v="${v}">${v}${!S.diff&&L('v:'+v)<2&&!(ask?.verb&&tries<1&&L(ask.key))?`<small>${V[v][0]}</small>`:''}</button>`).join('')}</div>`;$('menu').hidden=false}
 function closeMenu(){if(!menu)return;menu=null;$('menu').hidden=true;if(!ask&&!st.act)wait=.6}
 $('menu').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,o=menu.o,r=menu.right;menu=null;$('menu').hidden=true;let good=r;
-if(ask?.verb){if(v==ask.w){good=true;win();$('bubble').hidden=true}else miss(`Det var ${v}. ${S.name} vil ${ask.w}.`)}
+if(ask?.verb){if(v==ask.w&&ask.next){good=true;ding();const n=ask.next;last='v:'+n;ask={key:last,verb:true,w:n,say:ask.say,two:1};bubble(ask.say);setHint('Riktig! Og hva var det neste?')}else if(v==ask.w){good=true;win();$('bubble').hidden=true}else miss(`Det var ${v}. ${S.name} vil ${ask.w}.`)}
 speak(v);start(o,v,good)};
 function start(o,v,good){finish();const[x,z]=standAt(o);st.act={o,v,good,on:0,t:0};st.path=route(st.x,st.z,x,z);st.idle=0}
 const DUR={sleep:6,rest:4.5,watch:5,dance:5,swim:6,play:5,jump:4,wash:4.5,read:4.5,light:1.3,flush:1.8,dress:2.4,smile:2.4,smell:2.6};
@@ -409,7 +420,9 @@ cheese:{no:'ost',p:2,b:()=>grp(mesh(geo.ch??=new T3.CylinderGeometry(.24,.24,.17
 egg:{no:'egg',pl:'eggs',p:1,b:()=>grp(sph(.095,'#ffe9d2',0,.125,0,1,1.3,1))},
 fish:{no:'fisk',p:3,b:()=>grp(sph(.15,'#5aa9d8',0,.09,0,1.4,.55,.7),sph(.13,'#d6eefa',.02,.06,.02,1.3,.4,.7),rot(mesh(geo.ft??=new T3.ConeGeometry(.1,.15,4),'#3f8cbd',-.25,.09,0),0,0,-PI/2),sph(.022,'#fff',.13,.13,.06),sph(.013,DK,.14,.14,.075))},
 'ice cream':{no:'is',pl:'ice creams',p:2,b:()=>grp(rot(mesh(geo.ic??=new T3.ConeGeometry(.08,.22,16),'#dda052',0,.11,0),PI),sph(.1,'#ff9fc0',0,.26,0),sph(.08,'#fff3dc',.02,.37,0),sph(.03,'#e2402f',.02,.46,0))}};
-const LIQ=['milk','juice'],NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),num=n=>NUM[n]||'twenty '+NUM[n-20];
+const LIQ=['milk','juice'],NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' '),num=n=>NUM[n]||['','','twenty','thirty','forty','fifty','sixty'][n/10|0]+(n%10?'-'+NUM[n%10]:'');
+const TALK=[[['Hello!','Hello!','Goodbye!','Good night!'],['Here you are!','Thank you!','Good night!','Hello!'],['Goodbye!','Goodbye!','Hello!','Good morning!']],[['Good morning! How are you?',"I'm fine, thank you!","I'm a banana!",'Goodbye!'],['Here you are!','Thank you very much!',"You're welcome!",'Yes, I do!'],['Have a nice day!','Thanks, you too!',"I'm fine, thank you!",'Here you are!']],[['Good morning! Can I help you?',"Yes, please. I'm looking for some food.","No, I'm not a cat.",'Yes, I was here yesterday.'],['Would you like a bag?','Yes, please. That would be great.','Yes, I like bananas.',"No, it's raining."],['See you next week!','See you! Take care!','I saw you!','Yes, it is Tuesday.']]];
+const ask3=(i,q)=>{const a=TALK[S.diff][i];talk(a[0]);choose(q,a[1],a.slice(1))};
 const amount=(k,n)=>n>1?num(n)+' '+PR[k].pl:k,low1=k=>S.lv['p:'+k]||0;
 let shop=null,shopG=null,keeper=null,slots={},fly=[];
 function makeShop(){const g=new T3.Group,st2=new T3.Group;
@@ -441,46 +454,46 @@ fuse(in2);s.add(in2);const h=new T3.Mesh(new T3.BoxGeometry(1,.62,.6),hitM);h.po
 keeper=person({hair:'black',style:'short',skin:2,top:'white',legs:'black',shoes:'black'});keeper.J.chest.add(fuse(grp(box(.34,.4,.05,'#3fa796',0,-.06,.13,.02),box(.2,.12,.03,'#57bfae',0,0,.16,.01))));keeper.g.position.set(7,.035,1.6);keeper.g.scale.setScalar(1.12);keeper.g.traverse(o=>o.userData.keeper=1);g.add(keeper.g);
 g.visible=false;scene.add(g);return g}
 const sb=h=>{$('sbox').innerHTML=h};
-function talk(t,more){$('bubble').hidden=false;$('show').hidden=true;$('word').textContent=t;speak(more||t);shop.wave=1.6}
+function talk(t,more){$('bubble').hidden=false;$('show').hidden=true;$('word').textContent=t;$('bubble').classList.toggle('long',t.length>14);speak(more||t);shop.wave=1.6}
 function goShop(){if(!$('panel').hidden)shut();calm();finish();ask=null;wait=0;shopG??=makeShop();mode='shop';shop={home:{x:st.x,z:st.z},view:{...view},step:'hello',list:[],paid:[],err:0,wave:0,fill:0};
 house.visible=things.visible=false;shopG.visible=true;document.body.classList.add('shop');Object.assign(view,W/H<.8?{x:4,z:3,k:1}:{x:4.4,z:3.1,k:1});aim();$('needs').hidden=true;$('sbox').hidden=false;
 Object.assign(st,{x:4.5,z:6.3,y:0,ry:PI,path:[[4.5,4.3]]});const b=grp(box(.36,.18,.26,'#e2492f',0,-.42,.05,.05),box(.3,.02,.2,'#a83420',0,-.25,.05,.01),rot(tor(.16,.016,ST,0,-.25,.05,PI),0));shop.bag=fuse(b);J().eL.add(shop.bag);
 hello()}
 function leave(){if(mode!='shop')return;J().eL.remove(shop.bag);fly.forEach(f=>shopG.remove(f.g));fly=[];st.act=null;Object.assign(st,{x:shop.home.x,z:shop.home.z,y:0,path:[]});Object.assign(view,shop.view);shop=null;mode='live';house.visible=things.visible=true;shopG.visible=false;document.body.classList.remove('shop');$('sbox').hidden=true;$('needs').hidden=false;$('bubble').hidden=true;aim();hud();save();wait=.4}
 function choose(q,right,opts){shop.right=right;sb(`<div class="say">${opts.map(o=>[Math.random(),o]).sort((a,b)=>a[0]-b[0]).map(a=>`<button data-say="${a[1]}">${a[1]}</button>`).join('')}</div>`);setHint(q)}
-function hello(){talk('Hello!');choose('Butikkmannen hilser. Hva svarer du?','Hello!',['Hello!','Goodbye!','Good night!'])}
-function newList(){const n=S.trips>7?5:S.trips>2?4:3,max=S.trips>4?5:S.trips>0?3:2,all=Object.keys(PR).filter(k=>!(shop.prev||[]).includes(k)),out=[];
+function hello(){ask3(0,'Butikkmannen hilser. Hva svarer du?')}
+function newList(){const n=S.diff>1?5:S.diff||S.trips>2?S.trips>7?5:4:3,max=S.diff>1?7:S.diff?5:S.trips>4?5:S.trips>0?3:2,all=Object.keys(PR).filter(k=>!(shop.prev||[]).includes(k)),out=[];
 const bag=all.flatMap(k=>Array(Math.max(1,4-low1(k))+2*(S.miss['p:'+k]||0)).fill(k));while(out.length<n){const k=bag[Math.random()*bag.length|0];if(!out.find(o=>o.k==k))out.push({k,n:PR[k].pl&&k!='cake'?1+Math.floor(rnd(max)):1,got:0,miss:0})}
 shop.list=out;shop.prev=out.map(o=>o.k);shop.step='list';shop.err=0;shop.fill=0;drawList();setHint('Finn alt på handlelista. Trykk på varene i hyllene.');talk('Shopping time!','Shopping time! '+out.map(o=>amount(o.k,o.n)).join(', ')+'.')}
-function drawList(){sb(`<div class="note"><b>Shopping list</b>${shop.list.map((o,i)=>{const l=low1(o.k),hide=l>=3&&!!voice()&&o.got<o.n&&!o.miss;return`<button data-l="${i}" class="${o.got>=o.n?'ok':''}">${hide?'Lytt':amount(o.k,o.n)}<small>${o.got>=o.n?'ferdig':!l?PR[o.k].no+(o.n>1?` · ${o.got}/${o.n}`:''):`${o.got}/${o.n}`}</small></button>`}).join('')}</div>`)}
+function drawList(){sb(`<div class="note"><b>Shopping list</b>${shop.list.map((o,i)=>{const l=low1(o.k),hide=(S.diff>1||l>=3)&&!!voice()&&o.got<o.n&&!o.miss;return`<button data-l="${i}" class="${o.got>=o.n?'ok':''}">${hide?'Lytt':amount(o.k,o.n)}<small>${o.got>=o.n?'ferdig':hide?`${o.got} i kurven`:!l&&!S.diff?PR[o.k].no+(o.n>1?` · ${o.got}/${o.n}`:''):`${o.got}/${o.n}`}</small></button>`}).join('')}</div>`)}
 const pathTo=(x,z)=>{const r=st.x>5.7,q=x>5.7;st.path=r!=q&&(r?z:st.z)<3.7?[[5.4,3.9],[x,z]]:[[x,z]]};
 function shopTap(e){shoot(e);const h=ray.intersectObjects(shopG.children,true).find(q=>q.object.userData.pr||q.object.userData.keeper);
 if(h?.object.userData.pr)return product(h.object.userData.pr);if(h)return till();
 const p=ground(e);if(!p||p.x<0||p.z<0||p.x>9||p.z>7||shop.busy)return;const x=clamp(p.x,1.75,8.5),z=clamp(p.z,x>5.7?3.7:1.75,6.5);if(x>5.7&&p.z<3.3&&p.z>1.9)return till();pathTo(x,z)}
 function product(k){if(shop.busy)return;if(shop.step!='list'){speak(k);setHint(`${k} = ${PR[k].no}`);return}
 const o=shop.list.find(o=>o.k==k),s=slots[k];shop.busy=1;speak(k);pathTo(...s.at);shop.then=()=>{st.ry=s.face;
-if(!o||o.got>=o.n){const left=shop.list.find(q=>q.got<q.n);thud();if(!o&&left){left.miss++;S.miss['p:'+left.k]=Math.min(2,(S.miss['p:'+left.k]||0)+1);if(left.miss>1)shop.hint=left.k}
+if(!o||o.got>=o.n){const left=shop.list.find(q=>q.got<q.n);thud();if(!o&&left){left.miss++;S.miss['p:'+left.k]=Math.min(2,(S.miss['p:'+left.k]||0)+1);if(left.miss>1+S.diff)shop.hint=left.k}
 setHint(o?`Du har nok ${PR[k].pl||k}.`:`Det er ${k}. Den står ikke på lista.`);speak(o?'Enough!':`${k}? No. ${left?left.k:''}!`);shop.busy=0;drawList();return}
 o.got++;if(shop.hint==k)shop.hint=null;st.act={v:'light',on:1,t:1,o:{s:{k:''},d:{h:1}}};const g=fuse(PR[k].b());shopG.add(g);fly.push({g,a:s.g.position.clone().add(new T3.Vector3(0,.25,0)),t:0});
 speak(o.n>1?num(o.got)+'!':k+'!');
 if(o.got>=o.n&&!o.miss){S.lv['p:'+k]=Math.min(5,low1(k)+1);S.miss['p:'+k]=0}
-setTimeout(()=>{if(!shop)return;st.act=null;shop.busy=0;pop();drawList();if(shop.list.every(q=>q.got>=q.n)){ding();shop.step='go';shop.hint='till';setHint('Alt er i kurven! Gå til kassa.');talk('Come here!')}else if(o.got>=o.n){ding();setHint(`Riktig! ${amount(k,o.n)}.`)}else setHint(`${num(o.got)} ... du trenger ${num(o.n)}.`);save()},700)}}
+setTimeout(()=>{if(!shop)return;st.act=null;shop.busy=0;pop();drawList();if(shop.list.every(q=>q.got>=q.n)){ding();shop.step='go';shop.hint='till';setHint('Alt er i kurven! Gå til kassa.');talk('Come here!')}else if(o.got>=o.n){ding();setHint(`Riktig! ${amount(k,o.n)}.`)}else setHint(S.diff>1&&!o.miss?`${num(o.got)} ... er det nok?`:`${num(o.got)} ... du trenger ${num(o.n)}.`);save()},700)}}
 function till(){if(shop.busy)return;if(shop.step=='list'){talk('Not yet!');setHint('Det mangler noe på lista.');return}if(shop.step!='go')return;shop.busy=1;shop.hint=null;pathTo(7,3.75);shop.then=()=>{st.ry=PI;shop.busy=0;shop.step='pay';shop.sum=shop.list.reduce((a,o)=>a+PR[o.k].p*o.n,0);shop.paid=[];shop.err=0;talk(num(shop.sum),`${num(shop.sum)} coins, please!`);payBox()}}
-function payBox(){const s=shop.paid.reduce((a,b)=>a+b,0),help=S.trips<2||shop.err>1;setHint(help?`${num(shop.sum)} = ${shop.sum}. Legg fram så mange mynter.`:'Hvor mye koster det? Legg fram riktig sum.');
+function payBox(){const s=shop.paid.reduce((a,b)=>a+b,0),help=!S.diff&&S.trips<2||shop.err>1;setHint(help?`${num(shop.sum)} = ${shop.sum}. Legg fram så mange mynter.`:'Hvor mye koster det? Legg fram riktig sum.');
 sb(`<div class="pay"><p>Du har lagt fram <b>${s}</b></p><div class="say">${[1,2,5,10].map(n=>`<button class="mynt" data-coin="${n}" aria-label="${n} kroner">${n}</button>`).join('')}<button data-undo="1"${s?'':' disabled'}>Angre</button></div></div>`)}
 $('sbox').onclick=e=>{const b=e.target.closest('button');if(!b||!shop)return;const d=b.dataset;
 if(d.l){const o=shop.list[d.l];speak(amount(o.k,o.n));return}
 if(d.say){if(d.say!=shop.right){thud();speak(d.say);b.disabled=true;setHint(`${d.say} passer ikke her. Prøv et annet svar.`);return}
-if(shop.step=='hello'){speak('Hello!');wave=1.3;sb('');setTimeout(()=>shop&&newList(),900)}
-else if(shop.step=='thanks'){shop.step='bye';wave=1;talk('Goodbye!');choose('Butikkmannen sier ha det. Hva svarer du?','Goodbye!',['Goodbye!','Hello!','Good morning!'])}
+if(shop.step=='hello'){speak(d.say);wave=1.3;sb('');setTimeout(()=>shop&&newList(),900+S.diff*900)}
+else if(shop.step=='thanks'){shop.step='bye';wave=1;ask3(2,'Butikkmannen sier ha det. Hva svarer du?')}
 else if(shop.step=='bye'){sb('');done()}return}
 if(d.undo){shop.paid.pop();payBox()}
 if(d.coin){const n=+d.coin,s=shop.paid.reduce((a,b)=>a+b,0)+n;tone(1100,1300,.08);if(s>shop.sum){shop.err++;thud();talk('Too much!',`Too much! ${num(shop.sum)}, please.`);payBox();setHint(`For mye! Prisen er ${num(shop.sum)}${shop.err>1?` (${shop.sum})`:''}.`);return}
 shop.paid.push(n);if(s<shop.sum){speak(num(s));payBox();return}
-ding();shop.step='thanks';for(const o of shop.list)S.pantry[o.k]=(S.pantry[o.k]||0)+o.n;save();puff('heart',{x:7,y:2.2,z:1.6},4,.7);talk('Here you are!');choose('Du får varene dine. Hva sier du?','Thank you!',['Thank you!','Good night!','Hello!'])}
+ding();shop.step='thanks';for(const o of shop.list)S.pantry[o.k]=(S.pantry[o.k]||0)+o.n;save();puff('heart',{x:7,y:2.2,z:1.6},4,.7);ask3(1,'Hva svarer du butikkmannen?')}
 if(d.more){clearBag();newList()}if(d.home)leave()};
 function clearBag(){for(const c of [...shop.bag.children])if(c.userData.food)shop.bag.remove(c)}
-function done(){const clean=shop.list.every(o=>!o.miss)&&!shop.err,g=clean?25:15;S.trips++;S.coins+=g;shop.step='end';ding();puff('coin',{x:st.x,y:1.9,z:st.z},6,.8);speak('Goodbye! See you soon!');hud();save();setHint(`${clean?'Feilfri handletur!':'Bra handlet!'} +${g} mynter. Maten ligger i kjøleskapet hjemme.`);setTimeout(()=>{if(shop?.step=='end')sb('<div class="say"><button data-more="1">Handle mer</button><button data-home="1" class="main">Dra hjem</button></div>')},50)}
+function done(){const clean=shop.list.every(o=>!o.miss)&&!shop.err,g=(clean?25:15)+S.diff*10;S.trips++;S.coins+=g;shop.step='end';ding();puff('coin',{x:st.x,y:1.9,z:st.z},6,.8);speak('Goodbye! See you soon!');hud();save();setHint(`${clean?'Feilfri handletur!':'Bra handlet!'} +${g} mynter. Maten ligger i kjøleskapet hjemme.`);setTimeout(()=>{if(shop?.step=='end')sb('<div class="say"><button data-more="1">Handle mer</button><button data-home="1" class="main">Dra hjem</button></div>')},50)}
 function shopLive(dt,t){wave-=dt;if(shop.step=='list'&&shop.wave<-1.2)$('bubble').hidden=true;if(st.path.length){const[x,z]=st.path[0],dx=x-st.x,dz=z-st.z,l=Math.hypot(dx,dz),s=dt*3.6;if(l<=s){st.x=x;st.z=z;st.path.shift()}else{st.x+=dx/l*s;st.z+=dz/l*s}if(l>.02)st.ry=turnTo(st.ry,Math.atan2(dx,dz),1-Math.exp(-12*dt))}
 else if(shop.then){const f=shop.then;shop.then=null;f()}
 me.position.set(st.x,.035,st.z);me.rotation.y=st.ry;
@@ -509,6 +522,7 @@ $('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
 if(d.buy){const k=d.buy;if(S.coins<D[k].p)return;const s=mk(k,0,0),c=[];const out=['tree','pool','swing','flower','ball'].includes(k);for(let x=0;x<NX;x++)for(let z=0;z<NZ;z++)c.push([x,z,Math.hypot(x-(out?13:view.x),z-(out?9:view.z))+(out==(roomOf(x,z)=='garden')?0:50)]);c.sort((a,b)=>a[2]-b[2]);const[w,h]=foot(s),q=c.find(([x,z])=>{s.x=x;s.z=z;return x+w<=NX&&z+h<=NZ&&fits(s)});if(!q){setHint('Det er ikke plass. Flytt eller selg noe først.');thud();return}s.x=q[0];s.z=q[1];S.coins-=D[k].p;S.items.push(s);select(addItem(s));ding();hud();save();const sl=$('cat').scrollLeft;shopRow();$('cat').scrollLeft=sl}
 if(d.room){pr=d.room;speak(ROOM[pr][0]);paintRow()}if(d.part){pw=d.part;speak(d.part=='w'?'wall':'floor');paintRow()}
 if(d.paint){S.paint[pr][pw]=d.paint;speak(d.paint);paintAll();const s=$('sw').scrollLeft;paintRow();$('sw').scrollLeft=s;pop();save()}
+if(d.lv){S.diff=+d.lv;S.streak=0;ask=null;hintO=null;speak(LV[S.diff][0]+'!');save();shut();setHint(`${LV[S.diff][0]} er valgt.`);if(!st.act)wait=1.2;return}
 if(d.hear)speak(d.hear);
 for(const n of['hair','style','top','legs','shoes','skin'])if(d[n]!=null){S.look[n]=n=='skin'?+d[n]:d[n];if(n!='skin')speak(d[n]);dressUp();wave=1.5;look();save()}
 if(d.found){S.team.f.push(d.found);speak(d.found+'! Well done!');ding();if(S.team.f.length==3)S.coins+=25;hud();save();team()}};
@@ -516,9 +530,10 @@ function look(){const y=$('panel').hidden?0:$('panel').scrollTop,l=S.look;look.v
 const star=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 .6-5.500 4.700 1.700 7.200L12 17.500l-6.200 4 1.700-7.200L2 9.600 9 9z" fill="${f?'#e2492f':'#c3d3da'}"/></svg>`,sts=k=>`<span class="st" role="img" aria-label="${Math.min(3,L(k))} av 3 stjerner">${[0,1,2].map(i=>star(i<L(k))).join('')}</span>`;
 function book(){calm();const all=[...Object.keys(D).map(k=>'n:'+k),...Object.keys(V).map(k=>'v:'+k),...Object.keys(PR).map(k=>'p:'+k)],n=all.filter(k=>L(k)>2).length;panel(hd('Ordbok')+`<p>${n} av ${all.length} ord har tre stjerner. Trykk på et ord for å høre det.</p><div class="grid">${Object.keys(D).map(k=>`<button class="item" data-hear="${k}"><img src="${thumb(k)}" alt="">${k}<small>${D[k].no}</small>${sts('n:'+k)}</button>`).join('')}</div><div class="grid">${Object.keys(V).map(k=>`<button class="item" data-hear="${k}">${k}<small>${V[k][0]}</small>${sts('v:'+k)}</button>`).join('')}</div><div class="grid">${Object.keys(PR).map(k=>`<button class="item" data-hear="${k}"><img src="${thumb(k)}" alt="">${k}<small>${PR[k].no}</small>${sts('p:'+k)}</button>`).join('')}</div>`,1)}
 function team(){calm();if(S.team?.d!=today()){S.team={d:today(),w:['fridge','cooker','sink','table','chair','bed','wardrobe','lamp','toilet','mirror','sofa','books','plant','ball','teddy','picture'].map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]),f:[]};save()}const q=S.team;panel(hd('Sammen')+`<p>${q.f.length==3?'Alle tre er funnet! Nytt oppdrag i morgen.':'Finn disse tingene hjemme hos dere sammen med en voksen, og si ordet høyt på engelsk. Tre funn gir 25 mynter.'}</p><div class="wrap">${q.w.map(k=>{const f=q.f.includes(k);return`<div><button class="item${f?' done':''}" data-hear="${k}"><img src="${thumb(k)}" alt="">${k}</button><br><button class="chip" style="width:104px;margin-top:6px;padding:0" data-found="${k}"${f?' disabled':''}>${f?'Funnet':'Found it!'}</button></div>`}).join('')}</div>`,1)}
+function level(){calm();panel(hd('Nivå')+`<p>Hvor vanskelig skal det være? Du kan bytte når som helst og mister ingenting.</p><div class="lv">${LV.map(([n,t,e],i)=>`<button data-lv="${i}" aria-pressed="${S.diff==i}"><b>${n}</b>${t}<i>${e}</i></button>`).join('')}</div>`)}
 const nav=f=>()=>{if(!$('panel').hidden){shut();if(f==build&&mode=='live'&&nav.l==f){nav.l=null;return}}nav.l=f;f()};
-$('bBuild').onclick=nav(build);$('bLook').onclick=nav(look);$('bBook').onclick=nav(book);$('bTeam').onclick=nav(team);
-$('say').onclick=()=>speak(ask?ask.w:$('word').textContent);$('show').onclick=()=>{bubble(ask.w);speak(ask.w)};
+$('bBuild').onclick=nav(build);$('bLook').onclick=nav(look);$('bBook').onclick=nav(book);$('bTeam').onclick=nav(team);$('bLvl').onclick=nav(level);
+$('say').onclick=()=>speak(ask?ask.say:$('word').textContent);$('show').onclick=()=>{if(!ask)return;if(!$('show').dataset.h||!S.diff){bubble(ask.say);speak(ask.say);return}tries=2;S.streak=0;bubble(ask.say);speak(ask.w);setHint(`Hint: ${ask.w} = ${ask.verb?V[ask.w][0]:D[ask.w].no}`)};
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('panel').hidden)shut();else closeMenu()}});
 function hud(){$('bShop').classList.toggle('empty',!Object.values(S.pantry).some(n=>n>0));$('cN').textContent=S.coins;$('needs').innerHTML=Object.entries(NEED).map(([k,[n,c]])=>`<div>${n}<i><b style="width:${S.need[k]}%;background:${c}"></b></i></div>`).join('')}
 /* ---------- loop ---------- */
@@ -533,7 +548,7 @@ if(menu)pin2($('menu'),menu.o.g.position.x,menu.o.d.h*.75,menu.o.g.position.z,.5
 if((sv+=dt)>20){sv=0;save()}}
 S.items=S.items.filter(s=>D[s.k]);uid=Math.max(0,...S.items.map(s=>s.id))+1;
 S.items.forEach(addItem);paintAll();dressUp();hud();addEventListener('resize',size);size();$('load').hidden=true;requestAnimationFrame(frame);wish();
-self.cosy={S,product,till,get shop(){return shop},tap:k=>tap([...objs.values()].find(o=>o.s.k==k)),st,get ask(){return ask},view,aim}}
+self.cosy={S,wish,product,till,get shop(){return shop},tap:k=>tap([...objs.values()].find(o=>o.s.k==k)),st,get ask(){return ask},view,aim}}
 function start(d){let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem('cosyhouse1'))}catch(e){}
 if(o?.v==1)S={...S,...o};else try{const p=JSON.parse(localStorage.getItem('slimehouse1'));if(p){S.coins+=p.goo||0;for(const w in p.lv||{}){const k=w=='book'?'books':w;if(D[k])S.lv['n:'+k]=p.lv[w]}}}catch(e){}
 try{if(!T3)throw 0;boot()}catch(e){console.error(e);$('load').hidden=false;$('load').textContent='3D-huset kunne ikke startes her. Prøv å laste siden på nytt, eller åpne den i en annen nettleser.'}}
