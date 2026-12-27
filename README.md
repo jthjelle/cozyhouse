@@ -8,6 +8,7 @@ Spill her: https://jthjelle.github.io/cozyhouse/
 
 - **Huset:** kjøkken, soverom, bad, stue og hage, med 27 ting og 24 handlinger.
 - **Ønsker:** figuren sier et engelsk ord, og spilleren finner riktig ting eller handling.
+- **Nivåer:** Easy (enkeltord), Medium (hele setninger) og Hard (gåter og beskjeder i to trinn).
 - **Butikken:** engelsk handleliste, telling, betaling og høflighetsfraser, med 16 matvarer.
 - **Innredning:** kjøp, flytt, snu og selg møbler, og mal vegger og gulv.
 - **Figuren:** velg navn, hår, hudfarge og klær.
