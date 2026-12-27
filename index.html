@@ -41,6 +41,7 @@ h1{font-size:18px;line-height:1.1;font-weight:700}
 #say{flex:none;background:var(--sun);width:44px;padding:8px}#say svg{display:block}
 #bubble.long{white-space:normal;font-size:20px;line-height:1.2;width:max-content;max-width:min(340px,calc(100vw - 16px));padding:8px 8px 8px 16px}
 .lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}.lv button{text-align:start;padding:12px 16px;background:#e4f3f8;border:4px solid transparent;font-weight:500}.lv b{display:block;font-size:22px}.lv i{display:block;margin-top:6px;font-weight:600}.lv [aria-pressed=true]{border-color:var(--hot);background:#fff0c4}
+#rs{border-top:2px solid #d5e3e8;margin-top:16px;padding-top:12px}#rs h3{margin:0 0 6px;font-size:18px}#rs .yes{background:var(--hot);color:#fff}
 #show{flex:none;background:#e4f3f8;padding:0 12px;font-size:16px}
 #menu{position:fixed;left:0;top:0;display:grid;gap:6px;justify-items:center;will-change:transform}
 #menu b{background:var(--ink);color:#fff;border-radius:12px;padding:4px 14px;font-size:20px}
@@ -124,7 +125,8 @@ let S={v:1,coins:30,name:'Lily',lv:{},miss:{},need:{food:35,clean:60,sleep:70,fu
 paint:{kitchen:{w:'yellow',f:'white'},bedroom:{w:'pink',f:'brown'},bathroom:{w:'blue',f:'white'},living:{w:'green',f:'orange'}},
 items:[mk('fridge',0,0),mk('cooker',1,0),mk('sink',2,0),mk('table',2,2),mk('chair',2,3,2),mk('lamp',6,0),mk('bed',7,0),mk('wardrobe',10,0),mk('toilet',0,5,1),mk('bath',0,7,1),mk('mirror',2,5),mk('sofa',7,5),mk('books',10,5),mk('tv',6,8,1),mk('plant',11,5),mk('tree',13,1),mk('flower',10,11)]};
 const today=()=>{const d=new Date;return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-const save=()=>{try{localStorage.setItem('cosyhouse1',JSON.stringify(S))}catch(e){}};
+const FRESH=JSON.stringify(S);let gone=false;
+const save=()=>{if(gone)return;try{localStorage.setItem('cosyhouse1',JSON.stringify(S))}catch(e){}};
 /* ---------- sound ---------- */
 const synth=self.speechSynthesis;let ac;
 const voice=()=>{const v=synth?.getVoices()||[];return v.find(x=>/en[-_]GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))};synth?.getVoices();
@@ -522,6 +524,7 @@ $('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
 if(d.buy){const k=d.buy;if(S.coins<D[k].p)return;const s=mk(k,0,0),c=[];const out=['tree','pool','swing','flower','ball'].includes(k);for(let x=0;x<NX;x++)for(let z=0;z<NZ;z++)c.push([x,z,Math.hypot(x-(out?13:view.x),z-(out?9:view.z))+(out==(roomOf(x,z)=='garden')?0:50)]);c.sort((a,b)=>a[2]-b[2]);const[w,h]=foot(s),q=c.find(([x,z])=>{s.x=x;s.z=z;return x+w<=NX&&z+h<=NZ&&fits(s)});if(!q){setHint('Det er ikke plass. Flytt eller selg noe først.');thud();return}s.x=q[0];s.z=q[1];S.coins-=D[k].p;S.items.push(s);select(addItem(s));ding();hud();save();const sl=$('cat').scrollLeft;shopRow();$('cat').scrollLeft=sl}
 if(d.room){pr=d.room;speak(ROOM[pr][0]);paintRow()}if(d.part){pw=d.part;speak(d.part=='w'?'wall':'floor');paintRow()}
 if(d.paint){S.paint[pr][pw]=d.paint;speak(d.paint);paintAll();const s=$('sw').scrollLeft;paintRow();$('sw').scrollLeft=s;pop();save()}
+if(d.rs!=null){resetBox(d.rs);return}if(d.go){startOver(d.go);return}
 if(d.lv){S.diff=+d.lv;S.streak=0;ask=null;hintO=null;speak(LV[S.diff][0]+'!');save();shut();setHint(`${LV[S.diff][0]} er valgt.`);if(!st.act)wait=1.2;return}
 if(d.hear)speak(d.hear);
 for(const n of['hair','style','top','legs','shoes','skin'])if(d[n]!=null){S.look[n]=n=='skin'?+d[n]:d[n];if(n!='skin')speak(d[n]);dressUp();wave=1.5;look();save()}
@@ -530,7 +533,10 @@ function look(){const y=$('panel').hidden?0:$('panel').scrollTop,l=S.look;look.v
 const star=f=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 .6-5.500 4.700 1.700 7.200L12 17.500l-6.200 4 1.700-7.200L2 9.600 9 9z" fill="${f?'#e2492f':'#c3d3da'}"/></svg>`,sts=k=>`<span class="st" role="img" aria-label="${Math.min(3,L(k))} av 3 stjerner">${[0,1,2].map(i=>star(i<L(k))).join('')}</span>`;
 function book(){calm();const all=[...Object.keys(D).map(k=>'n:'+k),...Object.keys(V).map(k=>'v:'+k),...Object.keys(PR).map(k=>'p:'+k)],n=all.filter(k=>L(k)>2).length;panel(hd('Ordbok')+`<p>${n} av ${all.length} ord har tre stjerner. Trykk på et ord for å høre det.</p><div class="grid">${Object.keys(D).map(k=>`<button class="item" data-hear="${k}"><img src="${thumb(k)}" alt="">${k}<small>${D[k].no}</small>${sts('n:'+k)}</button>`).join('')}</div><div class="grid">${Object.keys(V).map(k=>`<button class="item" data-hear="${k}">${k}<small>${V[k][0]}</small>${sts('v:'+k)}</button>`).join('')}</div><div class="grid">${Object.keys(PR).map(k=>`<button class="item" data-hear="${k}"><img src="${thumb(k)}" alt="">${k}<small>${PR[k].no}</small>${sts('p:'+k)}</button>`).join('')}</div>`,1)}
 function team(){calm();if(S.team?.d!=today()){S.team={d:today(),w:['fridge','cooker','sink','table','chair','bed','wardrobe','lamp','toilet','mirror','sofa','books','plant','ball','teddy','picture'].map(k=>[Math.random(),k]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(a=>a[1]),f:[]};save()}const q=S.team;panel(hd('Sammen')+`<p>${q.f.length==3?'Alle tre er funnet! Nytt oppdrag i morgen.':'Finn disse tingene hjemme hos dere sammen med en voksen, og si ordet høyt på engelsk. Tre funn gir 25 mynter.'}</p><div class="wrap">${q.w.map(k=>{const f=q.f.includes(k);return`<div><button class="item${f?' done':''}" data-hear="${k}"><img src="${thumb(k)}" alt="">${k}</button><br><button class="chip" style="width:104px;margin-top:6px;padding:0" data-found="${k}"${f?' disabled':''}>${f?'Funnet':'Found it!'}</button></div>`}).join('')}</div>`,1)}
-function level(){calm();panel(hd('Nivå')+`<p>Hvor vanskelig skal det være? Du kan bytte når som helst og mister ingenting.</p><div class="lv">${LV.map(([n,t,e],i)=>`<button data-lv="${i}" aria-pressed="${S.diff==i}"><b>${n}</b>${t}<i>${e}</i></button>`).join('')}</div>`)}
+function level(){calm();panel(hd('Nivå')+`<p>Hvor vanskelig skal det være? Du kan bytte når som helst og mister ingenting.</p><div class="lv">${LV.map(([n,t,e],i)=>`<button data-lv="${i}" aria-pressed="${S.diff==i}"><b>${n}</b>${t}<i>${e}</i></button>`).join('')}</div><div id="rs"></div>`);resetBox()}
+const RS={house:['Nytt hus','Huset, figuren, maten og myntene starter på nytt. Ordstjernene beholdes.'],all:['Slett alt','Alt i Cosy House blir borte, også ordstjernene. Det kan ikke angres.']};
+function resetBox(k){$('rs').innerHTML=k?`<h3>${RS[k][0]}: er du sikker?</h3><p>${RS[k][1]}</p><div class="wrap"><button class="chip" data-rs="">Avbryt</button><button class="chip yes" data-go="${k}">Ja, start på nytt</button></div>`:`<h3>Start på nytt</h3><div class="wrap">${Object.entries(RS).map(([k,[t]])=>`<button class="chip" data-rs="${k}">${t}</button>`).join('')}</div>`;if(k)$('rs').scrollIntoView({block:'nearest'})}
+function startOver(k){const n=JSON.parse(FRESH);if(k=='house')for(const q of['lv','miss','diff','trips','team'])n[q]=S[q];S=n;save();gone=true;location.reload()}
 const nav=f=>()=>{if(!$('panel').hidden){shut();if(f==build&&mode=='live'&&nav.l==f){nav.l=null;return}}nav.l=f;f()};
 $('bBuild').onclick=nav(build);$('bLook').onclick=nav(look);$('bBook').onclick=nav(book);$('bTeam').onclick=nav(team);$('bLvl').onclick=nav(level);
 $('say').onclick=()=>speak(ask?ask.say:$('word').textContent);$('show').onclick=()=>{if(!ask)return;if(!$('show').dataset.h||!S.diff){bubble(ask.say);speak(ask.say);return}tries=2;S.streak=0;bubble(ask.say);speak(ask.w);setHint(`Hint: ${ask.w} = ${ask.verb?V[ask.w][0]:D[ask.w].no}`)};
@@ -548,7 +554,7 @@ if(menu)pin2($('menu'),menu.o.g.position.x,menu.o.d.h*.75,menu.o.g.position.z,.5
 if((sv+=dt)>20){sv=0;save()}}
 S.items=S.items.filter(s=>D[s.k]);uid=Math.max(0,...S.items.map(s=>s.id))+1;
 S.items.forEach(addItem);paintAll();dressUp();hud();addEventListener('resize',size);size();$('load').hidden=true;requestAnimationFrame(frame);wish();
-self.cosy={S,wish,product,till,get shop(){return shop},tap:k=>tap([...objs.values()].find(o=>o.s.k==k)),st,get ask(){return ask},view,aim}}
+self.cosy={get S(){return S},wish,product,till,get shop(){return shop},tap:k=>tap([...objs.values()].find(o=>o.s.k==k)),st,get ask(){return ask},view,aim}}
 function start(d){let o=d?.S;if(!o)try{o=JSON.parse(localStorage.getItem('cosyhouse1'))}catch(e){}
 if(o?.v==1)S={...S,...o};else try{const p=JSON.parse(localStorage.getItem('slimehouse1'));if(p){S.coins+=p.goo||0;for(const w in p.lv||{}){const k=w=='book'?'books':w;if(D[k])S.lv['n:'+k]=p.lv[w]}}}catch(e){}
 try{if(!T3)throw 0;boot()}catch(e){console.error(e);$('load').hidden=false;$('load').textContent='3D-huset kunne ikke startes her. Prøv å laste siden på nytt, eller åpne den i en annen nettleser.'}}
